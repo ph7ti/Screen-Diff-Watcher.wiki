@@ -1,5 +1,5 @@
 # GUI e tray
-[English](GUI-and-Tray.md) · **Português (Brasil)**
+[English](GUI-and-Tray) · **Português (Brasil)**
 
 `python -m screen_watch gui` (ou o atalho instalado; no Linux o comando é
 `screen-diff-watcher-gui`) abre a janela, cujo layout segue o mockup `UI.txt`.
@@ -30,7 +30,7 @@ Detecção e alertas à direita), com o rodapé Status + Log num `QSplitter`:
   **Reproduzir** e **Copiar caminho** — o seletor **não persiste**). Depois de **Escolher…**, um
   popup aponta para o `config.yaml` e o perfil ativo, com **Copiar caminho e abrir YAML** /
   **Só abrir o YAML** / **Fechar**. Trocar o modo para fora do `advanced` limpa o override.
-  Detalhes em [Alertas](Alertas.md) e nas [notas da v0.6.0](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/releases/v0.6.0.pt-BR.md).
+  Detalhes em [Alertas](Alertas) e nas [notas da v0.6.0](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/releases/v0.6.0.pt-BR.md).
 - **Rodapé** (`QSplitter`): o grupo **Status** com status/último resultado e o **Log**, e a coluna
   direita com **Prints** / **Testar alerta…** / **Abrir YAML**.
 
@@ -40,7 +40,7 @@ Detecção e alertas à direita), com o rodapé Status + Log num `QSplitter`:
 - O **perfil** (se houver mais de um no YAML) vale **no próximo start** e é gravado em
   `state.json`; o tray tem submenu equivalente.
 - O **idioma** é escolhido pelo seletor e gravado em `state.json["language"]`; a troca vale **no
-  próximo start**. O catálogo inicial tem `pt-BR` e `en-US` (ver [Idiomas](Idiomas.md)).
+  próximo start**. O catálogo inicial tem `pt-BR` e `en-US` (ver [Idiomas](Idiomas)).
 
 ## Armar/desarmar
 
@@ -49,7 +49,7 @@ verdade; **Armar por…** limita por tempo e desarma sozinho; **Desarmar** volta
 de arming só ficam ativos com uma sessão em execução (o arming é por sessão e começa desarmado). Não
 confunda com **Re-armar baseline** (mesma coluna): esse botão só recaptura o baseline da comparação
 e nada tem a ver com executar ações. `Esc` (hotkey `abort`) interrompe uma ação em andamento.
-Detalhes em [Ações pseudo-humanas](Acoes-Pseudo-Humanas.md).
+Detalhes em [Ações pseudo-humanas](Acoes-Pseudo-Humanas).
 
 ## Ajuda no hover
 
@@ -62,7 +62,7 @@ O checkbox **Gravar prints (evidências)** controla os prints do monitoramento e
 `state.json["evidence_enabled"]` (tem precedência sobre o YAML; funciona até com config v1). O botão
 **Executar ação** sempre grava um print da execução. O botão **Abrir pasta de prints** abre a pasta
 efetiva no gerenciador de arquivos — se os prints do loop estiverem desligados, ele avisa no log.
-Detalhes em [Evidências](Evidencias.md).
+Detalhes em [Evidências](Evidencias).
 
 ## Novo Target (overlay)
 
@@ -97,7 +97,7 @@ Os botões **Nova ação…**, **Editar…** e **Remover Ação** criam/editam a
 `overrides.actions` do JSON da seleção — ou seja, funcionam **mesmo com config v1**, sem migração.
 Há reordenação com Subir/Descer e drag&drop, duplicação de passos e o botão **Localizar posição do
 mouse…** para preencher `x`/`y`. Passo a passo em
-[Ações pseudo-humanas](Acoes-Pseudo-Humanas.md).
+[Ações pseudo-humanas](Acoes-Pseudo-Humanas).
 
 ## Tray
 

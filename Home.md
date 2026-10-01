@@ -1,6 +1,6 @@
 # Screen Diff Watcher — Wiki
 
-**English** · [Português (Brasil)](Home-pt-BR.md)
+**English** · [Português (Brasil)](Home-pt-BR)
 
 Watches a **rectangular region (ROI) of a window** and notifies you when it changes — sound, popup, Telegram,
 webhook/HTTP POST, syslog or log — on **Windows and Linux**, without touching the watched application.
@@ -12,17 +12,17 @@ platforms, prerequisites, quick start and build) is in the [README](https://gith
 
 | Page | What it covers |
 |---|---|
-| [Installation](Installation.md) | binaries (Inno Setup / `.deb`), source code, automatic Tesseract, autostart, app-data, `features` diagnostics |
-| [Usage (CLI)](CLI-Usage.md) | command reference, ROI selection, masks, calibration, profiles, robustness |
-| [GUI and tray](GUI-and-Tray.md) | the window, the buttons, arming, hover help, prints, tray |
-| [Configuration](Configuration.md) | `config.yaml` v2 (profiles, overrides), `state.json`, v1→v2 migration |
-| [Pseudo-human actions](Pseudo-Human-Actions.md) | steps, triggers, arming/rehearsal, limits, GUI editor, recorder, audit |
-| [Alerts](Alerts.md) | sound/popup/Telegram/log + webhook/HTTP POST/syslog, severity, cooldown, re-arm, `test-alert --list/--only` |
-| [Telegram setup](Telegram-Setup.md) | step by step: create the bot, get the chat id, set the token, edit the YAML and test |
-| [Evidence](Evidence.md) | baseline/change prints, retention, folders, toggle |
-| [Languages (i18n)](Languages.md) | catalogs, precedence, how to add a language |
-| [DPI and limitations](DPI-and-Limitations.md) | screen scaling, Wayland, occluded window, robustness |
-| [Development, tests and CI](Development-Tests-and-CI.md) | unit/integration tests, CI, release |
+| [Installation](Installation) | binaries (Inno Setup / `.deb`), source code, automatic Tesseract, autostart, app-data, `features` diagnostics |
+| [Usage (CLI)](CLI-Usage) | command reference, ROI selection, masks, calibration, profiles, robustness |
+| [GUI and tray](GUI-and-Tray) | the window, the buttons, arming, hover help, prints, tray |
+| [Configuration](Configuration) | `config.yaml` v2 (profiles, overrides), `state.json`, v1→v2 migration |
+| [Pseudo-human actions](Pseudo-Human-Actions) | steps, triggers, arming/rehearsal, limits, GUI editor, recorder, audit |
+| [Alerts](Alerts) | sound/popup/Telegram/log + webhook/HTTP POST/syslog, severity, cooldown, re-arm, `test-alert --list/--only` |
+| [Telegram setup](Telegram-Setup) | step by step: create the bot, get the chat id, set the token, edit the YAML and test |
+| [Evidence](Evidence) | baseline/change prints, retention, folders, toggle |
+| [Languages (i18n)](Languages) | catalogs, precedence, how to add a language |
+| [DPI and limitations](DPI-and-Limitations) | screen scaling, Wayland, occluded window, robustness |
+| [Development, tests and CI](Development-Tests-and-CI) | unit/integration tests, CI, release |
 
 ## Minimal step-by-step
 

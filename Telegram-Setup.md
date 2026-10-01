@@ -1,6 +1,6 @@
 # Telegram alerts — step by step
 
-**English** · [Português (Brasil)](Configuracao-Telegram.md)
+**English** · [Português (Brasil)](Configuracao-Telegram)
 
 This tutorial configures the `telegram` alert channel: create the bot, discover the `chat_id`, set
 the token as an environment variable (never in the YAML) and test the delivery.
@@ -12,7 +12,7 @@ the token as an environment variable (never in the YAML) and test the delivery.
 
 - A Telegram account (mobile or desktop app).
 - `screen-watch` installed (or `python -m screen_watch` from the source).
-- A configured selection and `config.yaml` (see [Configuration](Configuration.md)); `init-config`
+- A configured selection and `config.yaml` (see [Configuration](Configuration)); `init-config`
   creates a default one.
 
 ## 1. Create the bot and get the token
@@ -171,6 +171,6 @@ bot's own id as `chat_id`.
 
 ## Related
 
-- [Alerts](Alerts.md) — channels, severity, cooldown and re-arm
-- [Configuration](Configuration.md) — where `alerts:` lives in the YAML
+- [Alerts](Alerts) — channels, severity, cooldown and re-arm
+- [Configuration](Configuration) — where `alerts:` lives in the YAML
 - [doc/00 §11.2](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design of the Telegram notifier

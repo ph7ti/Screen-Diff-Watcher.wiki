@@ -1,6 +1,6 @@
 # DPI and limitations
 
-**English** · [Português (Brasil)](DPI-e-Limitacoes.md)
+**English** · [Português (Brasil)](DPI-e-Limitacoes)
 
 ## Screen scaling (DPI)
 
@@ -53,5 +53,5 @@ target window is on a monitor with scaling. `probe-dpi` and `scripts/probe_dpi.p
 
 ## Related
 
-- [Usage (CLI)](CLI-Usage.md) — `probe-dpi`, loop events
+- [Usage (CLI)](CLI-Usage) — `probe-dpi`, loop events
 - [doc/00 §5.1 and §7.6](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

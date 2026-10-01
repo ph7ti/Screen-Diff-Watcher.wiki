@@ -1,5 +1,5 @@
 # Desenvolvimento, testes e CI
-[English](Development-Tests-and-CI.md) · **Português (Brasil)**
+[English](Development-Tests-and-CI) · **Português (Brasil)**
 
 ## Preparar o ambiente
 
@@ -87,6 +87,6 @@ Artefatos em `dist/installers/` (+ `build-info.json`). Guia completo (versão, p
 
 ## Relacionados
 
-- [Instalação](Instalacao.md) — preparar o ambiente de uso
-- [Uso (CLI)](Uso-CLI.md) — `features`, `probe-dpi`, `validate-config`, `validate-i18n`
+- [Instalação](Instalacao) — preparar o ambiente de uso
+- [Uso (CLI)](Uso-CLI) — `features`, `probe-dpi`, `validate-config`, `validate-i18n`
 - [doc/00](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

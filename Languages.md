@@ -1,6 +1,6 @@
 # Languages (i18n)
 
-**English** · [Português (Brasil)](Idiomas.md)
+**English** · [Português (Brasil)](Idiomas)
 
 The **GUI is translatable** through **JSON catalogs inside the package** (`screen_watch/i18n/*.json`); the
 **CLI and the diagnostic `logging` remain in fixed English** (the GUI log panel too, because
@@ -67,6 +67,6 @@ CI runs `validate-i18n` in addition to `ruff` and `pytest`, so an incomplete cat
 
 ## Related
 
-- [Configuration](Configuration.md) — `ui.language` and precedence
-- [GUI and tray](GUI-and-Tray.md) — the language selector
+- [Configuration](Configuration) — `ui.language` and precedence
+- [GUI and tray](GUI-and-Tray) — the language selector
 - [doc/00 §12.6](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

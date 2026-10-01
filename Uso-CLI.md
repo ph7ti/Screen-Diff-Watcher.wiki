@@ -1,5 +1,5 @@
 # Uso (CLI)
-[English](CLI-Usage.md) · **Português (Brasil)**
+[English](CLI-Usage) · **Português (Brasil)**
 
 Se você instalou pelos binários, o comando é **`screen-watch`**; do código-fonte, use
 **`python -m screen_watch`**. Os dois têm a mesma superfície de comandos.
@@ -60,7 +60,7 @@ python -m screen_watch list-selections
 | Comando | O que faz |
 |---|---|
 | `run [--config C] [--profile P] [--selection S] [--actions a,b\|all\|none]` | inicia o monitoramento da seleção |
-| `gui [--config C] [--profile P]` | abre a GUI com tray (ver [GUI e tray](GUI-e-Tray.md)) |
+| `gui [--config C] [--profile P]` | abre a GUI com tray (ver [GUI e tray](GUI-e-Tray)) |
 
 **Como o `run` resolve a seleção**: `--selection NOME` procura `selections/NOME.json` em app-data;
 também aceita um **caminho** para um `.json`. Sem `--selection`, usa `state.json.last_selection`; se
@@ -136,6 +136,6 @@ hotkey `rearm`.
 
 ## Relacionados
 
-- [Configuração](Configuracao.md) — `config.yaml`, overrides, migração
-- [Ações pseudo-humanas](Acoes-Pseudo-Humanas.md) — formato de `actions:` e fluxo de arming
-- [Alertas](Alertas.md) — canais, severidade e cooldown
+- [Configuração](Configuracao) — `config.yaml`, overrides, migração
+- [Ações pseudo-humanas](Acoes-Pseudo-Humanas) — formato de `actions:` e fluxo de arming
+- [Alertas](Alertas) — canais, severidade e cooldown

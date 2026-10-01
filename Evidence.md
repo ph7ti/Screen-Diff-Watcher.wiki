@@ -1,6 +1,6 @@
 # Evidence (prints)
 
-**English** · [Português (Brasil)](Evidencias.md)
+**English** · [Português (Brasil)](Evidencias)
 
 Evidence is **disabled by default**. When enabled, the app records prints of the **whole
 window** (without masks) on the baseline and on every detected change:
@@ -68,6 +68,6 @@ continues.
 
 ## Related
 
-- [Configuration](Configuration.md) — the `evidence:` section and `state.json`
-- [GUI and tray](GUI-and-Tray.md) — checkbox and print buttons
+- [Configuration](Configuration) — the `evidence:` section and `state.json`
+- [GUI and tray](GUI-and-Tray) — checkbox and print buttons
 - [doc/00 §11.5](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

@@ -1,6 +1,6 @@
 # Development, tests and CI
 
-**English** · [Português (Brasil)](Desenvolvimento-Testes-e-CI.md)
+**English** · [Português (Brasil)](Desenvolvimento-Testes-e-CI)
 
 ## Setting up the environment
 
@@ -88,6 +88,6 @@ icon, validation, troubleshooting): [`doc/01-Build_and_Release.md`](https://gith
 
 ## Related
 
-- [Installation](Installation.md) — setting up the usage environment
-- [Usage (CLI)](CLI-Usage.md) — `features`, `probe-dpi`, `validate-config`, `validate-i18n`
+- [Installation](Installation) — setting up the usage environment
+- [Usage (CLI)](CLI-Usage) — `features`, `probe-dpi`, `validate-config`, `validate-i18n`
 - [doc/00](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

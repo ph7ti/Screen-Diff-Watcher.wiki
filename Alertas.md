@@ -1,5 +1,5 @@
 # Alertas
-[English](Alerts.md) · **Português (Brasil)**
+[English](Alerts) · **Português (Brasil)**
 
 Um alerta é disparado quando a comparação confirma uma **mudança** (`changed: true`) e a
 **severidade** da mudança atinge o `severity_min` do canal, respeitando o `cooldown_s` de cada um.
@@ -80,7 +80,7 @@ log** (Telegram exige `chat_id`, então não entra no default).
 - `attach_roi: true` (default) envia o **screenshot do ROI** junto (`sendPhoto`), o que é essencial
   para validar falsos positivos; com `false`, envia só texto (`sendMessage`).
 - Timeout curto (**5 s**) para não travar o loop.
-- **Passo a passo completo**: [Configuração do Telegram](Configuracao-Telegram.md) — criar o bot,
+- **Passo a passo completo**: [Configuração do Telegram](Configuracao-Telegram) — criar o bot,
   obter o chat id, definir o token, editar o YAML e testar.
 
 ### Log
@@ -149,6 +149,6 @@ alerta…** abre a mesma lista e envia em thread de trabalho. Para não duplicar
 
 ## Relacionados
 
-- [Configuração](Configuracao.md) — onde os alertas ficam no YAML e nos overrides da seleção
-- [Evidências](Evidencias.md) — prints gravados junto dos alertas (opcional)
+- [Configuração](Configuracao) — onde os alertas ficam no YAML e nos overrides da seleção
+- [Evidências](Evidencias) — prints gravados junto dos alertas (opcional)
 - [doc/00 §11](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

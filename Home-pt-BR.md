@@ -1,5 +1,5 @@
 # Screen Diff Watcher — Wiki
-[English](Home.md) · **Português (Brasil)**
+[English](Home) · **Português (Brasil)**
 
 Vigia uma **região retangular (ROI) de uma janela** e avisa quando ela muda — som, popup, Telegram,
 webhook/HTTP POST, syslog ou log — no **Windows e no Linux**, sem tocar no aplicativo vigiado.
@@ -11,17 +11,17 @@ plataformas, pré-requisitos, quick start e build) fica no [README](https://gith
 
 | Página | O que cobre |
 |---|---|
-| [Instalação](Instalacao.md) | binários (Inno Setup / `.deb`), código-fonte, Tesseract automático, autostart, app-data, diagnóstico `features` |
-| [Uso (CLI)](Uso-CLI.md) | referência dos comandos, seleção de ROI, máscaras, calibração, perfis, robustez |
-| [GUI e tray](GUI-e-Tray.md) | a janela, os botões, arming, ajuda no hover, prints, tray |
-| [Configuração](Configuracao.md) | `config.yaml` v2 (perfis, overrides), `state.json`, migração v1→v2 |
-| [Ações pseudo-humanas](Acoes-Pseudo-Humanas.md) | passos, gatilhos, arming/ensaio, limites, editor da GUI, gravador, auditoria |
-| [Alertas](Alertas.md) | som/popup/Telegram/log + webhook/HTTP POST/syslog, severidade, cooldown, re-arm, `test-alert --list/--only` |
-| [Configuração do Telegram](Configuracao-Telegram.md) | passo a passo: criar o bot, obter o chat id, definir o token, editar o YAML e testar |
-| [Evidências](Evidencias.md) | prints de baseline/mudança, retenção, pastas, toggle |
-| [Idiomas (i18n)](Idiomas.md) | catálogos, precedência, como adicionar um idioma |
-| [DPI e limitações](DPI-e-Limitacoes.md) | escala de tela, Wayland, janela ocluída, robustez |
-| [Desenvolvimento, testes e CI](Desenvolvimento-Testes-e-CI.md) | testes unitários/integração, CI, release |
+| [Instalação](Instalacao) | binários (Inno Setup / `.deb`), código-fonte, Tesseract automático, autostart, app-data, diagnóstico `features` |
+| [Uso (CLI)](Uso-CLI) | referência dos comandos, seleção de ROI, máscaras, calibração, perfis, robustez |
+| [GUI e tray](GUI-e-Tray) | a janela, os botões, arming, ajuda no hover, prints, tray |
+| [Configuração](Configuracao) | `config.yaml` v2 (perfis, overrides), `state.json`, migração v1→v2 |
+| [Ações pseudo-humanas](Acoes-Pseudo-Humanas) | passos, gatilhos, arming/ensaio, limites, editor da GUI, gravador, auditoria |
+| [Alertas](Alertas) | som/popup/Telegram/log + webhook/HTTP POST/syslog, severidade, cooldown, re-arm, `test-alert --list/--only` |
+| [Configuração do Telegram](Configuracao-Telegram) | passo a passo: criar o bot, obter o chat id, definir o token, editar o YAML e testar |
+| [Evidências](Evidencias) | prints de baseline/mudança, retenção, pastas, toggle |
+| [Idiomas (i18n)](Idiomas) | catálogos, precedência, como adicionar um idioma |
+| [DPI e limitações](DPI-e-Limitacoes) | escala de tela, Wayland, janela ocluída, robustez |
+| [Desenvolvimento, testes e CI](Desenvolvimento-Testes-e-CI) | testes unitários/integração, CI, release |
 
 ## Passo a passo mínimo
 

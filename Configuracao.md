@@ -1,5 +1,5 @@
 # Configuração
-[English](Configuration.md) · **Português (Brasil)**
+[English](Configuration) · **Português (Brasil)**
 
 ## Onde tudo vive (app-data)
 
@@ -104,7 +104,7 @@ Regras (validadas com código estável `config.alert_*`):
 - `port` deve ser 1..65535; `protocol` é `udp`/`tcp`; `facility` precisa ser uma facility syslog
   conhecida; `method` é `POST`/`PUT`/`PATCH`.
 - `type` desconhecido é erro (um canal "mudo" deixa de passar batido).
-- Detalhes e a lista completa de placeholders: [Alertas](Alertas.md).
+- Detalhes e a lista completa de placeholders: [Alertas](Alertas).
 
 ## Perfis
 
@@ -226,11 +226,11 @@ não restringe nada.
 ## Evidências
 
 Configuradas na seção `evidence:` do YAML **ou** pelo checkbox da GUI (que tem precedência). Detalhes
-em [Evidências](Evidencias.md).
+em [Evidências](Evidencias).
 
 ## Relacionados
 
-- [Ações pseudo-humanas](Acoes-Pseudo-Humanas.md) — o formato de `actions:`
-- [Alertas](Alertas.md) — o formato de `alerts:`
-- [Uso (CLI)](Uso-CLI.md) — `validate-config`, `migrate-config`, `--profile`
+- [Ações pseudo-humanas](Acoes-Pseudo-Humanas) — o formato de `actions:`
+- [Alertas](Alertas) — o formato de `alerts:`
+- [Uso (CLI)](Uso-CLI) — `validate-config`, `migrate-config`, `--profile`
 - [doc/00 §12](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — schema e decisões de design

@@ -1,5 +1,5 @@
 # Evidências (prints)
-[English](Evidence.md) · **Português (Brasil)**
+[English](Evidence) · **Português (Brasil)**
 
 As evidências são **desabilitadas por padrão**. Quando ligadas, o app grava prints da **janela
 inteira** (sem máscara) no baseline e a cada mudança detectada:
@@ -67,6 +67,6 @@ continua.
 
 ## Relacionados
 
-- [Configuração](Configuracao.md) — a seção `evidence:` e o `state.json`
-- [GUI e tray](GUI-e-Tray.md) — checkbox e botões de prints
+- [Configuração](Configuracao) — a seção `evidence:` e o `state.json`
+- [GUI e tray](GUI-e-Tray) — checkbox e botões de prints
 - [doc/00 §11.5](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

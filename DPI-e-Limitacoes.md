@@ -1,5 +1,5 @@
 # DPI e limitações
-[English](DPI-and-Limitations.md) · **Português (Brasil)**
+[English](DPI-and-Limitations) · **Português (Brasil)**
 
 ## Escala de tela (DPI)
 
@@ -52,5 +52,5 @@ target estiver num monitor com escala. `probe-dpi` e `scripts/probe_dpi.py` most
 
 ## Relacionados
 
-- [Uso (CLI)](Uso-CLI.md) — `probe-dpi`, eventos do loop
+- [Uso (CLI)](Uso-CLI) — `probe-dpi`, eventos do loop
 - [doc/00 §5.1 e §7.6](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

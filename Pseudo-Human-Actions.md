@@ -1,6 +1,6 @@
 # Pseudo-human actions (opt-in)
 
-**English** · [Português (Brasil)](Acoes-Pseudo-Humanas.md)
+**English** · [Português (Brasil)](Acoes-Pseudo-Humanas)
 
 Actions are a **reaction separate from alerts**: they are only evaluated after a detected change,
 **do not change** the alert outcome or the re-arm, and are **opt-in and disarmed by default** — in
@@ -174,7 +174,7 @@ capture/input remain limited; elevation (UAC) is not bypassed.
 
 ## Related
 
-- [Configuration](Configuration.md) — `humanize`, profiles, overrides
-- [GUI and tray](GUI-and-Tray.md) — the arming buttons and the editor
-- [Alerts](Alerts.md) — the reaction that runs before the actions
+- [Configuration](Configuration) — `humanize`, profiles, overrides
+- [GUI and tray](GUI-and-Tray) — the arming buttons and the editor
+- [Alerts](Alerts) — the reaction that runs before the actions
 - [doc/00 §11.4](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

@@ -1,6 +1,6 @@
 # GUI and tray
 
-**English** · [Português (Brasil)](GUI-e-Tray.md)
+**English** · [Português (Brasil)](GUI-e-Tray)
 
 `python -m screen_watch gui` (or the installed shortcut; on Linux the command is
 `screen-diff-watcher-gui`) opens the window, whose layout follows the `UI.txt` mockup.
@@ -29,7 +29,7 @@ Detection and alerts on the right), with the Status + Log footer in a `QSplitter
   `file: "..."` snippet; **Choose…** to preview, **Play** and **Copy path** — the selector **does not
   persist**). After **Choose…** a popup points to `config.yaml` and the active profile, with
   **Copy path and open YAML** / **Open YAML only** / **Close**. Switching the mode away from
-  `advanced` clears the text-watch override. Details in [Alerts](Alerts.md) and the
+  `advanced` clears the text-watch override. Details in [Alerts](Alerts) and the
   [v0.6.0 release notes](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/releases/v0.6.0.md).
 - **Footer** (`QSplitter`): the **Status** group with status/last result and the **Log**, and the
   right column with **Captures** / **Test alert…** / **Open YAML**.
@@ -40,7 +40,7 @@ Detection and alerts on the right), with the Status + Log footer in a `QSplitter
 - The **profile** (if there is more than one in the YAML) applies **on the next start** and is written to
   `state.json`; the tray has an equivalent submenu.
 - The **language** is chosen in the selector and written to `state.json["language"]`; the change applies **on the
-  next start**. The initial catalog has `pt-BR` and `en-US` (see [Languages](Languages.md)).
+  next start**. The initial catalog has `pt-BR` and `en-US` (see [Languages](Languages)).
 
 ## Arming/disarming
 
@@ -48,7 +48,7 @@ Actions run in **rehearsal** by default (they only record what they would do). *
 buttons are only enabled with a running session (arming is per session and starts disarmed). Do not
 confuse arming with **Re-arm baseline** (same column): that button only resets the comparison
 baseline and has nothing to do with executing actions. `Esc` (hotkey `abort`) interrupts an action
-in progress. Details in [Pseudo-human actions](Pseudo-Human-Actions.md).
+in progress. Details in [Pseudo-human actions](Pseudo-Human-Actions).
 
 ## Hover help
 
@@ -61,7 +61,7 @@ The **Record captures (evidence)** checkbox controls the monitoring prints and p
 `state.json["evidence_enabled"]` (it takes precedence over the YAML; it works even with config v1). The
 **Run action** button always records a capture of the run. The **Captures** button opens the effective
 folder in the file manager — if the loop prints are off, it warns in the log.
-Details in [Evidence](Evidence.md).
+Details in [Evidence](Evidence).
 
 ## New Target (overlay)
 
@@ -96,7 +96,7 @@ The **New action…**, **Edit…** and **Remove Action** buttons create/edit act
 `overrides.actions` of the selection JSON — that is, they work **even with config v1**, without migration.
 There is reordering with Up/Down and drag&drop, step duplication and the **Locate mouse position…**
 button to fill `x`/`y`. Step by step in
-[Pseudo-human actions](Pseudo-Human-Actions.md).
+[Pseudo-human actions](Pseudo-Human-Actions).
 
 ## Tray
 

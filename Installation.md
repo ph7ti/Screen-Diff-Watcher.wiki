@@ -1,6 +1,6 @@
 # Installation
 
-**English** · [Português (Brasil)](Instalacao.md)
+**English** · [Português (Brasil)](Instalacao)
 
 Screen Diff Watcher runs on **Windows (x64)** and **Linux Debian/Ubuntu (amd64, X11)**. There are two
 ways to install: via the **binaries** (installers) or via the **source code**.

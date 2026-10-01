@@ -1,5 +1,5 @@
 # Ações pseudo-humanas (opt-in)
-[English](Pseudo-Human-Actions.md) · **Português (Brasil)**
+[English](Pseudo-Human-Actions) · **Português (Brasil)**
 
 As ações são uma **reação separada dos alertas**: só são avaliadas depois de uma mudança detectada,
 **não alteram** o resultado dos alertas nem o re-arm, e são **opt-in e desarmadas por padrão** — em
@@ -172,7 +172,7 @@ captura/entrada continuam limitadas; a elevação (UAC) não é contornada.
 
 ## Relacionados
 
-- [Configuração](Configuracao.md) — `humanize`, perfis, overrides
-- [GUI e tray](GUI-e-Tray.md) — os botões de arming e o editor
-- [Alertas](Alertas.md) — a reação que roda antes das ações
+- [Configuração](Configuracao) — `humanize`, perfis, overrides
+- [GUI e tray](GUI-e-Tray) — os botões de arming e o editor
+- [Alertas](Alertas) — a reação que roda antes das ações
 - [doc/00 §11.4](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

@@ -68,4 +68,4 @@ O CI roda `validate-i18n` além de `ruff` e `pytest`, então um catálogo incomp
 
 - [Configuração](Configuracao.md) — `ui.language` e precedência
 - [GUI e tray](GUI-e-Tray.md) — o seletor de idioma
-- [doc/00 §12.6](../doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design
+- [doc/00 §12.6](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

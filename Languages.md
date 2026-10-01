@@ -69,4 +69,4 @@ CI runs `validate-i18n` in addition to `ruff` and `pytest`, so an incomplete cat
 
 - [Configuration](Configuration.md) — `ui.language` and precedence
 - [GUI and tray](GUI-and-Tray.md) — the language selector
-- [doc/00 §12.6](../doc/00-Architecture_and_Specification.md) — design decisions
+- [doc/00 §12.6](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

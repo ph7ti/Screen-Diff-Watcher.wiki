@@ -177,4 +177,4 @@ capture/input remain limited; elevation (UAC) is not bypassed.
 - [Configuration](Configuration.md) — `humanize`, profiles, overrides
 - [GUI and tray](GUI-and-Tray.md) — the arming buttons and the editor
 - [Alerts](Alerts.md) — the reaction that runs before the actions
-- [doc/00 §11.4](../doc/00-Architecture_and_Specification.md) — design decisions
+- [doc/00 §11.4](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

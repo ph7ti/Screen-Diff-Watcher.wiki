@@ -52,6 +52,8 @@ python -m screen_watch list-selections
 - O modo default das seleções é `advanced`; dá para trocar depois no seletor da GUI ou pelos
   `overrides` do JSON.
 - A área mínima aceita é de 10×10 pixels lógicos.
+- No overlay (`select` e o Novo Target/reedição da GUI), a ROI precisa caber **inteiramente na
+  janela**; uma região que extrapola é rejeitada (`runtime.roi_outside_window`).
 
 ### Execução
 
@@ -59,9 +61,6 @@ python -m screen_watch list-selections
 |---|---|
 | `run [--config C] [--profile P] [--selection S] [--actions a,b\|all\|none]` | inicia o monitoramento da seleção |
 | `gui [--config C] [--profile P]` | abre a GUI com tray (ver [GUI e tray](GUI-e-Tray.md)) |
-
-O apelido `--target` ainda funciona como **deprecado** em `run`/`test-*`/`list-actions`/`record-actions`
-(use `--selection`).
 
 **Como o `run` resolve a seleção**: `--selection NOME` procura `selections/NOME.json` em app-data;
 também aceita um **caminho** para um `.json`. Sem `--selection`, usa `state.json.last_selection`; se
@@ -87,9 +86,9 @@ Durante a execução, cada gatilho imprime uma linha `[action] rehearsal|armed <
 
 | Comando | O que faz |
 |---|---|
-| `test-alert --selection S` | dispara um alerta **sintético** (severidade 3) com a ROI atual, para conferir som/popup/Telegram/log |
+| `test-alert --selection S [--list] [--only ID]` | dispara um alerta **sintético** (severidade 3); `--list` imprime id/tipo/estado/destino; `--only ID` envia a um destino (modo texto, ignora `enabled`) |
 | `test-evidence --selection S` | grava um par baseline+change de exemplo e imprime os caminhos |
-| `test-action --selection S [--armed] [--dry-run] [--actions ...] [--no-countdown]` | ensaia (default) ou executa as ações; `--armed` mostra a contagem de 3 s |
+| `test-action --selection S [--armed] [--actions ...] [--no-countdown]` | ensaia (default) ou executa as ações; `--armed` mostra a contagem de 3 s |
 | `list-actions --selection S` | lista as ações resolvidas e o subconjunto salvo, sem iniciar sessão |
 | `record-actions --selection S [--name NOME] [--out ARQUIVO] [--no-countdown]` | grava cliques/teclas e gera um snippet de `actions:` (extra `input`; `F10` encerra) |
 | `compare-modes --selection S [--delay 5] [--repeat 1] [--modes light,default,advanced]` | mede `changed`/`score`/`threshold`/`severity`/tempo de cada modo (calibração) |
@@ -99,6 +98,8 @@ Durante a execução, cada gatilho imprime uma linha `[action] rehearsal|armed <
 
 ```powershell
 python -m screen_watch test-alert --selection painel
+python -m screen_watch test-alert --selection painel --list
+python -m screen_watch test-alert --selection painel --only siem
 python -m screen_watch test-action --selection painel            # ensaio
 python -m screen_watch test-action --selection painel --armed    # executa de verdade
 python -m screen_watch compare-modes --selection painel --delay 5
@@ -123,8 +124,8 @@ feito (doc/00 §18, item 8).
 
 Com `rearm: true` (default), uma mudança sustentada alarma **uma vez**; uma nova mudança realarma. Se
 um alerta falhar (ex.: Telegram fora do ar), ele é re-tentado respeitando o `cooldown_s` (backoff),
-sem martelar a cada tick. O re-arm manual está no tray, no botão **Re-armar** da janela e na hotkey
-`rearm`.
+sem martelar a cada tick. O re-arm manual está no tray, no botão **Re-armar baseline** da janela e na
+hotkey `rearm`.
 
 ## Robustez (eventos do loop)
 

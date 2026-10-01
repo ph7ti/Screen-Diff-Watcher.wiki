@@ -41,7 +41,7 @@ profiles:
         advanced: { similarity_threshold: 0.92, psm: 6, lang: "por+eng", upscale: 2,
                     tesseract_cmd: null }
     alerts:
-      - { type: "sound",    enabled: true, severity_min: 1, cooldown_s: 30, file: "alert.wav" }
+      - { type: "sound",    enabled: true, severity_min: 1, cooldown_s: 30, file: "alert.mp3" }
       - { type: "popup",    enabled: true, severity_min: 1, cooldown_s: 30 }
       - { type: "telegram", enabled: true, severity_min: 2, cooldown_s: 60,
           bot_token_env: "TELEGRAM_BOT_TOKEN", chat_id: "123456789", attach_roi: true }
@@ -54,7 +54,7 @@ ui:
              rearm: "<ctrl>+<alt>+r", abort: "<esc>" }
   arm_durations_min: [1, 5, 15, 30]
   language: auto                 # auto | pt-BR | en-US | tag discovered in i18n/*.json
-schedule: { enabled: false, days: [mon, tue, wed, thu, fri], windows: ["08:00-12:00"], timezone: local }
+schedule: { enabled: false, days: [mon, tue, wed, thu, fri], windows: ["08:00-12:00"] }
 evidence: { enabled: false, dir: null, keep_per_target: 50, max_total_mb: 200,
             on_baseline: true, on_change: true, per_step: false }
 ```
@@ -69,6 +69,43 @@ evidence: { enabled: false, dir: null, keep_per_target: 50, max_total_mb: 200,
 - An unknown `ui.language` generates a warning and falls back to `auto` (it is not an error).
 - The app rewrites the YAML **without preserving comments**; the write is atomic (temp + `os.replace`)
   and leaves a `config.yaml.bak` backup.
+
+## Alert channels
+
+Each item of `alerts:` accepts `type`, `enabled`, `severity_min`, `cooldown_s` and an optional **`id`**
+(default `type`; `type#n` when repeated). The `id` is the **cooldown key** and the selection name for the
+send test. The four original types (`sound`/`popup`/`telegram`/`log`) use **flat fields**; the new ones
+use a nested **`options:`** block:
+
+```yaml
+alerts:
+  - type: webhook
+    id: teams
+    severity_min: 2
+    cooldown_s: 60
+    options:
+      url_env: TEAMS_WEBHOOK             # or url: "https://..."
+      method: POST                       # POST | PUT | PATCH
+      headers: { Content-Type: "application/json" }
+      payload: { text: "Change on ${target}: ${strategy} sev=${severity}" }   # or payload_raw: "..."
+      timeout_s: 5
+      verify_tls: true
+  - type: http_post
+    id: erp-api
+    options: { scheme: http, host: 10.0.0.20, port: 8080, path: /alerta }
+  - type: syslog
+    id: siem
+    options: { host: 10.0.0.9, port: 514, protocol: udp, facility: local0 }
+```
+
+Rules (validated with a stable `config.alert_*` code):
+
+- `webhook`/`http_post` require `url` or `url_env`; the URL must start with `http://`/`https://`.
+- `payload` and `payload_raw` are mutually exclusive; unknown `${...}` placeholders are an error.
+- `port` must be 1..65535; `protocol` is `udp`/`tcp`; `facility` must be a known syslog facility;
+  `method` is `POST`/`PUT`/`PATCH`.
+- An unknown `type` is an error (a "mute" channel no longer goes unnoticed).
+- Details and the full placeholder list: [Alerts](Alerts.md).
 
 ## Profiles
 
@@ -92,10 +129,37 @@ Used by the pseudo-human actions:
 
 There is no UI for humanization: edit the YAML.
 
+### Text watch (`defaults.compare_options.advanced.text_watch`)
+
+Alerts only when a text **appears** or **disappears** in the ROI — **`advanced` mode only**. It can
+live in the profile (parity for CLI-only users) or in the selection `overrides` (the GUI row
+**Watch text** writes there; the **override takes precedence**):
+
+```yaml
+compare_options:
+  advanced:
+    text_watch: { text: "CONCLUÍDO", expect: "appears",
+                  case_sensitive: false, ignore_accents: true }
+```
+
+```json
+"overrides": { "text_watch": { "text": "CONCLUÍDO", "expect": "appears",
+                               "case_sensitive": false, "ignore_accents": true } }
+```
+
+- `expect`: `appears` (default) or `disappears`; `text` is required (non-empty).
+- Substring match; `case_sensitive: false` and `ignore_accents: true` by default (NFKD + diacritics
+  removal on both sides — robust for pt-BR OCR).
+- **Only in `advanced`**: anywhere else it is a validation error
+  (`config.text_watch_needs_advanced`); the GUI clears the override when the mode changes.
+- With a watch configured the **phash gate is bypassed** (the OCR runs on every tick and the watch
+  verdict is authoritative) and the **actions also run only on the transition** — details in the
+  [v0.6.0 release notes](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/releases/v0.6.0.md).
+
 ## Selection JSON v2 and overrides
 
 Each selection can carry `overrides` that **replace** (do not add to) the profile values for that
-target: `mode`, `poll_interval_s`, `rearm`, `masks`, `alerts` and `actions`.
+target: `mode`, `poll_interval_s`, `rearm`, `masks`, `alerts`, `actions` and `text_watch`.
 
 ```json
 {
@@ -103,18 +167,26 @@ target: `mode`, `poll_interval_s`, `rearm`, `masks`, `alerts` and `actions`.
   "window_handle": 123456,
   "window_title_hint": "ERP - Estoque",
   "app_name": "ERP",
+  "name": "verificando download",
   "origin_at_selection": [100, 200],
   "roi_relative": [120, 340, 400, 80],
   "mode": "advanced",
   "masks": [],
-  "overrides": { "poll_interval_s": 1.5, "rearm": false }
+  "overrides": { "poll_interval_s": 1.5, "rearm": false,
+                 "text_watch": { "text": "CONCLUÍDO", "expect": "appears" } }
 }
 ```
 
 - **Mode precedence**: explicit mode (GUI selector) > `overrides.mode` > `selection.mode`.
-- `actions` overrides are validated with the resolved mode (`text_*` filters require `advanced`).
-- `version: 1` selections keep loading (without overrides/`app_name`).
+- `actions` overrides are validated with the resolved mode (`text_*` filters require `advanced`);
+  `text_watch` **requires `advanced`** (`config.text_watch_needs_advanced`).
+- `version: 1` selections keep loading (without overrides/`app_name`/`name`).
 - `window_handle` is the lookup key; `roi_relative` is the ROI source of truth on every tick.
+- `name` (optional) is the **display name** edited in the GUI (prefix in the label and in `run`).
+  Renaming writes `name` and moves the file to the **slug** of the name
+  (`verificando download` → `verificando-download.json`), never overwriting another selection;
+  `--selection <name>` then uses the **new file name**. The region re-edit (double-click) preserves
+  `name`/`mode`/`overrides` and **clears the masks** (relative to the old ROI).
 
 ## Migration from a v1 YAML (`targets:`)
 
@@ -146,7 +218,6 @@ schedule:
   enabled: true
   days: [mon, tue, wed, thu, fri]
   windows: ["08:00-12:00", "13:30-18:00"]   # windows crossing midnight are accepted
-  timezone: local
 ```
 
 Outside the time window, monitoring and alerts continue normally, but **actions** are
@@ -163,4 +234,4 @@ in [Evidence](Evidence.md).
 - [Pseudo-human actions](Pseudo-Human-Actions.md) — the `actions:` format
 - [Alerts](Alerts.md) — the `alerts:` format
 - [Usage (CLI)](CLI-Usage.md) — `validate-config`, `migrate-config`, `--profile`
-- [doc/00 §12](../doc/00-Architecture_and_Specification.md) — schema and design decisions
+- [doc/00 §12](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — schema and design decisions

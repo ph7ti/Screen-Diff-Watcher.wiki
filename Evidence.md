@@ -70,4 +70,4 @@ continues.
 
 - [Configuration](Configuration.md) — the `evidence:` section and `state.json`
 - [GUI and tray](GUI-and-Tray.md) — checkbox and print buttons
-- [doc/00 §11.5](../doc/00-Architecture_and_Specification.md) — design decisions
+- [doc/00 §11.5](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Architecture_and_Specification.md) — design decisions

@@ -53,6 +53,8 @@ python -m screen_watch list-selections
 - The default mode of selections is `advanced`; you can change it later in the GUI selector or through the
   JSON `overrides`.
 - The minimum accepted area is 10×10 logical pixels.
+- In the overlay (`select` and the GUI's New Target/re-edit), the ROI must fit **entirely inside the
+  window**; a region that extrapolates it is rejected (`runtime.roi_outside_window`).
 
 ### Execution
 
@@ -60,9 +62,6 @@ python -m screen_watch list-selections
 |---|---|
 | `run [--config C] [--profile P] [--selection S] [--actions a,b|all|none]` | starts monitoring the selection |
 | `gui [--config C] [--profile P]` | opens the GUI with tray (see [GUI and tray](GUI-and-Tray.md)) |
-
-The `--target` alias still works as **deprecated** in `run`/`test-*`/`list-actions`/`record-actions`
-(use `--selection`).
 
 **How `run` resolves the selection**: `--selection NAME` looks for `selections/NAME.json` in app-data;
 it also accepts a **path** to a `.json`. Without `--selection`, it uses `state.json.last_selection`; if
@@ -88,9 +87,9 @@ During execution, each trigger prints a line `[action] rehearsal|armed <name> ->
 
 | Command | What it does |
 |---|---|
-| `test-alert --selection S` | fires a **synthetic** alert (severity 3) with the current ROI, to check sound/popup/Telegram/log |
+| `test-alert --selection S [--list] [--only ID]` | fires a **synthetic** alert (severity 3); `--list` prints id/type/state/destination; `--only ID` sends to one destination (text mode, ignores `enabled`) |
 | `test-evidence --selection S` | writes an example baseline+change pair and prints the paths |
-| `test-action --selection S [--armed] [--dry-run] [--actions ...] [--no-countdown]` | rehearses (default) or runs the actions; `--armed` shows the 3 s countdown |
+| `test-action --selection S [--armed] [--actions ...] [--no-countdown]` | rehearses (default) or runs the actions; `--armed` shows the 3 s countdown |
 | `list-actions --selection S` | lists the resolved actions and the saved subset, without starting a session |
 | `record-actions --selection S [--name NAME] [--out FILE] [--no-countdown]` | records clicks/keys and generates an `actions:` snippet (`input` extra; `F10` ends it) |
 | `compare-modes --selection S [--delay 5] [--repeat 1] [--modes light,default,advanced]` | measures `changed`/`score`/`threshold`/`severity`/time of each mode (calibration) |
@@ -100,6 +99,8 @@ During execution, each trigger prints a line `[action] rehearsal|armed <name> ->
 
 ```powershell
 python -m screen_watch test-alert --selection painel
+python -m screen_watch test-alert --selection painel --list
+python -m screen_watch test-alert --selection painel --only siem
 python -m screen_watch test-action --selection painel            # rehearsal
 python -m screen_watch test-action --selection painel --armed    # actually executes
 python -m screen_watch compare-modes --selection painel --delay 5
@@ -124,7 +125,7 @@ which it was made (doc/00 §18, item 8).
 
 With `rearm: true` (default), a sustained change alarms **once**; a new change re-arms. If
 an alert fails (e.g.: Telegram down), it is retried respecting `cooldown_s` (backoff),
-without hammering on every tick. Manual re-arm is in the tray, in the window's **Re-arm** button and in the
+without hammering on every tick. Manual re-arm is in the tray, in the window's **Re-arm baseline** button and in the
 `rearm` hotkey.
 
 ## Robustness (loop events)

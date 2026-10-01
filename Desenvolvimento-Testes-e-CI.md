@@ -30,10 +30,13 @@ na coleta.
 $env:TEST_REAL_CAPTURE="1"; python -m pytest -m integration
 $env:TEST_REAL_TELEGRAM="1"; $env:TELEGRAM_BOT_TOKEN="..."; `
   $env:TELEGRAM_TEST_CHAT_ID="..."; python -m pytest -m integration
+$env:TEST_REAL_WEBHOOK_URL="https://..."; python -m pytest -m integration
+$env:TEST_REAL_HTTP_URL="https://..."; python -m pytest -m integration
 ```
 
 `TEST_REAL_CAPTURE` captura de verdade do monitor primário; `TEST_REAL_TELEGRAM` envia uma foto
-sintética e falha se o HTTP não for 2xx.
+sintética e falha se o HTTP não for 2xx; `TEST_REAL_WEBHOOK_URL`/`TEST_REAL_HTTP_URL` enviam um payload
+JSON sintético para a URL informada.
 
 ## Escada de validação (diagnóstico de captura/DPI)
 
@@ -72,7 +75,7 @@ python scripts/build_release.py --linux     # no Linux (requer dpkg-deb)
 ```
 
 Artefatos em `dist/installers/` (+ `build-info.json`). Guia completo (versão, pin do Tesseract,
-ícone, validação, troubleshooting): [`doc/01-Build_e_Release.md`](../doc/01-Build_e_Release.md).
+ícone, validação, troubleshooting): [`doc/01-Build_e_Release.md`](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/01-Build_e_Release.md).
 
 ## Regras do repositório
 
@@ -86,4 +89,4 @@ Artefatos em `dist/installers/` (+ `build-info.json`). Guia completo (versão, p
 
 - [Instalação](Instalacao.md) — preparar o ambiente de uso
 - [Uso (CLI)](Uso-CLI.md) — `features`, `probe-dpi`, `validate-config`, `validate-i18n`
-- [doc/00](../doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design
+- [doc/00](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — decisões de design

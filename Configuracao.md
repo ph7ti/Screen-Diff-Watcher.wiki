@@ -40,7 +40,7 @@ profiles:
         advanced: { similarity_threshold: 0.92, psm: 6, lang: "por+eng", upscale: 2,
                     tesseract_cmd: null }
     alerts:
-      - { type: "sound",    enabled: true, severity_min: 1, cooldown_s: 30, file: "alert.wav" }
+      - { type: "sound",    enabled: true, severity_min: 1, cooldown_s: 30, file: "alert.mp3" }
       - { type: "popup",    enabled: true, severity_min: 1, cooldown_s: 30 }
       - { type: "telegram", enabled: true, severity_min: 2, cooldown_s: 60,
           bot_token_env: "TELEGRAM_BOT_TOKEN", chat_id: "123456789", attach_roi: true }
@@ -53,7 +53,7 @@ ui:
              rearm: "<ctrl>+<alt>+r", abort: "<esc>" }
   arm_durations_min: [1, 5, 15, 30]
   language: auto                 # auto | pt-BR | en-US | tag descoberta em i18n/*.json
-schedule: { enabled: false, days: [mon, tue, wed, thu, fri], windows: ["08:00-12:00"], timezone: local }
+schedule: { enabled: false, days: [mon, tue, wed, thu, fri], windows: ["08:00-12:00"] }
 evidence: { enabled: false, dir: null, keep_per_target: 50, max_total_mb: 200,
             on_baseline: true, on_change: true, per_step: false }
 ```
@@ -68,6 +68,43 @@ evidence: { enabled: false, dir: null, keep_per_target: 50, max_total_mb: 200,
 - `ui.language` desconhecido gera aviso e volta para `auto` (não é erro).
 - O app regrava o YAML **sem preservar comentários**; a escrita é atômica (temp + `os.replace`) e
   deixa um backup `config.yaml.bak`.
+
+## Canais de alerta
+
+Cada item de `alerts:` aceita `type`, `enabled`, `severity_min`, `cooldown_s` e um **`id`** opcional
+(default `type`; `type#n` quando repetido). O `id` é a **chave de cooldown** e o nome usado na seleção do
+teste de envio. Os quatro tipos originais (`sound`/`popup`/`telegram`/`log`) usam **campos planos**; os
+novos usam um bloco aninhado **`options:`**:
+
+```yaml
+alerts:
+  - type: webhook
+    id: teams
+    severity_min: 2
+    cooldown_s: 60
+    options:
+      url_env: TEAMS_WEBHOOK             # ou url: "https://..."
+      method: POST                       # POST | PUT | PATCH
+      headers: { Content-Type: "application/json" }
+      payload: { text: "Mudança em ${target}: ${strategy} sev=${severity}" }   # ou payload_raw: "..."
+      timeout_s: 5
+      verify_tls: true
+  - type: http_post
+    id: erp-api
+    options: { scheme: http, host: 10.0.0.20, port: 8080, path: /alerta }
+  - type: syslog
+    id: siem
+    options: { host: 10.0.0.9, port: 514, protocol: udp, facility: local0 }
+```
+
+Regras (validadas com código estável `config.alert_*`):
+
+- `webhook`/`http_post` exigem `url` ou `url_env`; a URL deve começar com `http://`/`https://`.
+- `payload` e `payload_raw` são mutuamente exclusivos; placeholder `${...}` desconhecido é erro.
+- `port` deve ser 1..65535; `protocol` é `udp`/`tcp`; `facility` precisa ser uma facility syslog
+  conhecida; `method` é `POST`/`PUT`/`PATCH`.
+- `type` desconhecido é erro (um canal "mudo" deixa de passar batido).
+- Detalhes e a lista completa de placeholders: [Alertas](Alertas.md).
 
 ## Perfis
 
@@ -91,10 +128,37 @@ Usada pelas ações pseudo-humanas:
 
 Não há UI para humanização: edite o YAML.
 
+### Verificação de texto (`defaults.compare_options.advanced.text_watch`)
+
+Alerta somente quando um texto **aparece** ou **desaparece** na ROI — **somente no modo
+`advanced`**. Pode ficar no perfil (paridade para quem usa só CLI) ou no `overrides` da seleção (a
+linha **Verificar texto** da GUI grava lá; o **override tem precedência**):
+
+```yaml
+compare_options:
+  advanced:
+    text_watch: { text: "CONCLUÍDO", expect: "appears",
+                  case_sensitive: false, ignore_accents: true }
+```
+
+```json
+"overrides": { "text_watch": { "text": "CONCLUÍDO", "expect": "appears",
+                               "case_sensitive": false, "ignore_accents": true } }
+```
+
+- `expect`: `appears` (default) ou `disappears`; `text` é obrigatório (não vazio).
+- Casamento por substring; `case_sensitive: false` e `ignore_accents: true` por padrão (NFKD +
+  remoção de diacríticos nos dois lados — robusto para OCR em pt-BR).
+- **Somente no `advanced`**: fora dele é erro de validação (`config.text_watch_needs_advanced`); a
+  GUI limpa o override ao trocar o modo.
+- Com o filtro configurado o **gate de phash é bypassado** (o OCR roda a cada tick e o veredito do
+  filtro é autoritativo) e **as ações também só rodam na transição** — detalhes nas
+  [notas da v0.6.0](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/releases/v0.6.0.pt-BR.md).
+
 ## Seleção JSON v2 e overrides
 
 Cada seleção pode trazer `overrides` que **substituem** (não somam) os valores do perfil para aquele
-alvo: `mode`, `poll_interval_s`, `rearm`, `masks`, `alerts` e `actions`.
+alvo: `mode`, `poll_interval_s`, `rearm`, `masks`, `alerts`, `actions` e `text_watch`.
 
 ```json
 {
@@ -102,18 +166,26 @@ alvo: `mode`, `poll_interval_s`, `rearm`, `masks`, `alerts` e `actions`.
   "window_handle": 123456,
   "window_title_hint": "ERP - Estoque",
   "app_name": "ERP",
+  "name": "verificando download",
   "origin_at_selection": [100, 200],
   "roi_relative": [120, 340, 400, 80],
   "mode": "advanced",
   "masks": [],
-  "overrides": { "poll_interval_s": 1.5, "rearm": false }
+  "overrides": { "poll_interval_s": 1.5, "rearm": false,
+                 "text_watch": { "text": "CONCLUÍDO", "expect": "appears" } }
 }
 ```
 
 - **Precedência do modo**: modo explícito (seletor da GUI) > `overrides.mode` > `selection.mode`.
-- Overrides de `actions` são validados com o modo resolvido (filtros `text_*` exigem `advanced`).
-- Seleções `version: 1` continuam carregando (sem overrides/`app_name`).
+- Overrides de `actions` são validados com o modo resolvido (filtros `text_*` exigem `advanced`);
+  `text_watch` **exige `advanced`** (`config.text_watch_needs_advanced`).
+- Seleções `version: 1` continuam carregando (sem overrides/`app_name`/`name`).
 - `window_handle` é a chave de lookup; `roi_relative` é a fonte de verdade da ROI a cada tick.
+- `name` (opcional) é o **nome de exibição** editado na GUI (prefixo no rótulo e no `run`).
+  Renomear grava `name` e move o arquivo para o **slug** do nome
+  (`verificando download` → `verificando-download.json`), nunca sobrescrevendo outra seleção;
+  `--selection <nome>` passa a usar o **novo nome do arquivo**. A reedição da região (duplo clique)
+  preserva `name`/`mode`/`overrides` e **limpa as máscaras** (relativas à ROI antiga).
 
 ## Migração de um YAML v1 (`targets:`)
 
@@ -145,7 +217,6 @@ schedule:
   enabled: true
   days: [mon, tue, wed, thu, fri]
   windows: ["08:00-12:00", "13:30-18:00"]   # janelas que cruzam a meia-noite são aceitas
-  timezone: local
 ```
 
 Fora da janela de horário o monitoramento e os alertas seguem normais, mas as **ações** ficam
@@ -162,4 +233,4 @@ em [Evidências](Evidencias.md).
 - [Ações pseudo-humanas](Acoes-Pseudo-Humanas.md) — o formato de `actions:`
 - [Alertas](Alertas.md) — o formato de `alerts:`
 - [Uso (CLI)](Uso-CLI.md) — `validate-config`, `migrate-config`, `--profile`
-- [doc/00 §12](../doc/00-Documento_de_Arquitetura_e_Especificação.md) — schema e decisões de design
+- [doc/00 §12](https://github.com/ph7ti/Screen-Diff-Watcher/blob/main/doc/00-Documento_de_Arquitetura_e_Especificação.md) — schema e decisões de design

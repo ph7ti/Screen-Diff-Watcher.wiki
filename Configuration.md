@@ -69,6 +69,8 @@ evidence: { enabled: false, dir: null, keep_per_target: 50, max_total_mb: 200,
 - An unknown `ui.language` generates a warning and falls back to `auto` (it is not an error).
 - The app rewrites the YAML **without preserving comments**; the write is atomic (temp + `os.replace`)
   and leaves a `config.yaml.bak` backup.
+- Tune the thresholds (`light`/`default`) and `advanced.similarity_threshold` with the CLI
+  `compare-modes` or with the GUI **Calibration…** live chart (score vs threshold, CSV export).
 
 ## Alert channels
 
@@ -105,6 +107,8 @@ Rules (validated with a stable `config.alert_*` code):
 - `port` must be 1..65535; `protocol` is `udp`/`tcp`; `facility` must be a known syslog facility;
   `method` is `POST`/`PUT`/`PATCH`.
 - An unknown `type` is an error (a "mute" channel no longer goes unnoticed).
+- The GUI sound picker **writes** `file:` into the active profile's `sound` alert (created if
+  missing) with an atomic save + `.bak`; a v1 config must be migrated first.
 - Details and the full placeholder list: [Alerts](Alerts).
 
 ## Profiles
